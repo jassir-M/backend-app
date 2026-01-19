@@ -1,6 +1,8 @@
 const express = require("express");
 const app = express();
-const PORT = 5000;
+
+// Use Render's port or fallback to 5000 for local dev
+const PORT = process.env.PORT || 5000;
 
 // Root route
 app.get("/", (req, res) => {
@@ -9,5 +11,5 @@ app.get("/", (req, res) => {
 
 // Start the server
 app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
+  console.log(`Server running on port ${PORT}`);
 });
